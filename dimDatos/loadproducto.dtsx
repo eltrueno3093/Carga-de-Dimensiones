@@ -1,0 +1,1638 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/23/2025 4:13:04 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-LNSIMAO"
+  DTS:CreatorName="DESKTOP-LNSIMAO\Edgar"
+  DTS:DTSID="{733E5A25-6CBD-4D43-8A23-97174B88348C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5685.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="loadproducto"
+  DTS:PackageType="5"
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{B4D36232-FBA2-4F3D-A305-02FFF7412249}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-LNSIMAO.DWHNorthwindOrders]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{B4488642-A307-4CBF-88DB-EF547B153E9D}"
+      DTS:ObjectName="DESKTOP-LNSIMAO.DWHNorthwindOrders">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-LNSIMAO;Initial Catalog=DWHNorthwindOrders;Integrated Security=True;TrustServerCertificate=True;Application Name=SSIS-loadproducto-{B4488642-A307-4CBF-88DB-EF547B153E9D}DESKTOP-LNSIMAO.DWHNorthwindOrders;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-LNSIMAO.Northwind]"
+      DTS:CreationName="ADO.NET:System.Data.SqlClient.SqlConnection, System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+      DTS:DTSID="{2E00FD77-AF30-42B4-A520-3574F82B72DE}"
+      DTS:ObjectName="DESKTOP-LNSIMAO.Northwind">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectionString="Data Source=DESKTOP-LNSIMAO;Initial Catalog=Northwind;Integrated Security=True;TrustServerCertificate=True;Application Name=SSIS-loadproducto-{2E00FD77-AF30-42B4-A520-3574F82B72DE}DESKTOP-LNSIMAO.Northwind;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{EDA24BDB-E0D4-4494-846D-71FB0F71FC19}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="connstring">
+      <DTS:VariableValue
+        DTS:DataType="8">server=DESKTOP-LNSIMAO;database=DWHNorthwindOrders;integrated security=true;</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\clean producto"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7721AA0D-FD83-4093-A159-C0BF3AC29EE6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="clean producto"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{B4488642-A307-4CBF-88DB-EF547B153E9D}"
+          SQLTask:SqlStatementSource="delete from inventario.DimProducts;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\load producto"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{1E7FF86E-466F-4E3A-9EEA-C846081220F1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="load producto"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\load producto\get producto"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server.;Microsoft Corporation; Microsoft SQL Server; © Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="Consumes data from SQL Server, OLE DB, ODBC, or Oracle, using the corresponding .NET Framework data provider. Use a Transact-SQL statement to define the result set. For example, extract data from SQL Server with the .NET Framework data provider for SQL Server."
+              name="get producto"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement used by the component to extract data."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">30</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether to allow non-string external columns to be implicitly converted to strings at the output columns."
+                  name="AllowImplicitStringConversion">true</property>
+                <property
+                  dataType="System.String"
+                  description="The Source database table name."
+                  expressionType="Notify"
+                  name="TableOrViewName"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">"dbo"."dimproducto"</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specify the mode to retrieve external column information"
+                  name="AccessMode"
+                  typeConverter="Microsoft.SqlServer.Dts.Pipeline.DataReaderSourceAdapter+EnumToStringConverter">0</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.DataReaderSourceAdapter</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\load producto\get producto.Connections[IDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-LNSIMAO.Northwind]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-LNSIMAO.Northwind]"
+                  description="Managed connection manager"
+                  name="IDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\load producto\get producto.Outputs[ADO NET Source Output]"
+                  name="ADO NET Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[idproducto]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[idproducto]"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[idproducto]"
+                      name="idproducto"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[NombreP]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[NombreP]"
+                      length="50"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[NombreP]"
+                      name="NombreP"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[categoria]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[categoria]"
+                      length="20"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[categoria]"
+                      name="categoria"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[NombreSup]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[NombreSup]"
+                      length="30"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[NombreSup]"
+                      name="NombreSup"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[cantidadporunidad]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[cantidadporunidad]"
+                      length="30"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[cantidadporunidad]"
+                      name="cantidadporunidad"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[precio]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[precio]"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[precio]"
+                      name="precio"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[stock]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[stock]"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[stock]"
+                      name="stock"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[unidadOrden]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[unidadOrden]"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[unidadOrden]"
+                      name="unidadOrden"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[level]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[level]"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[level]"
+                      name="level"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[descuento]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[descuento]"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[descuento]"
+                      name="descuento"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[idproducto]"
+                      dataType="i4"
+                      name="idproducto" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[NombreP]"
+                      dataType="wstr"
+                      length="50"
+                      name="NombreP" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[categoria]"
+                      dataType="wstr"
+                      length="20"
+                      name="categoria" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[NombreSup]"
+                      dataType="wstr"
+                      length="30"
+                      name="NombreSup" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[cantidadporunidad]"
+                      dataType="wstr"
+                      length="30"
+                      name="cantidadporunidad" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[precio]"
+                      dataType="i4"
+                      name="precio" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[stock]"
+                      dataType="i4"
+                      name="stock" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[unidadOrden]"
+                      dataType="i4"
+                      name="unidadOrden" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[level]"
+                      dataType="i4"
+                      name="level" />
+                    <externalMetadataColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Output].ExternalColumns[descuento]"
+                      dataType="i4"
+                      name="descuento" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output]"
+                  isErrorOut="true"
+                  name="ADO NET Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[idproducto]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[idproducto]"
+                      name="idproducto" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[NombreP]"
+                      dataType="wstr"
+                      length="50"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[NombreP]"
+                      name="NombreP" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[categoria]"
+                      dataType="wstr"
+                      length="20"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[categoria]"
+                      name="categoria" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[NombreSup]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[NombreSup]"
+                      name="NombreSup" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[cantidadporunidad]"
+                      dataType="wstr"
+                      length="30"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[cantidadporunidad]"
+                      name="cantidadporunidad" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[precio]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[precio]"
+                      name="precio" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[stock]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[stock]"
+                      name="stock" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[unidadOrden]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[unidadOrden]"
+                      name="unidadOrden" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[level]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[level]"
+                      name="level" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[descuento]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[descuento]"
+                      name="descuento" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\load producto\load producto"
+              componentClassID="Microsoft.ManagedComponentHost"
+              contactInfo="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum.;Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;13"
+              description="Includes and runs custom script code. For example, apply a business rule that limits the range of valid values in an &quot;income&quot; column or add values in two columns and calculate the average of the sum."
+              name="load producto"
+              version="13">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Stores the source code of the component"
+                  isArray="true"
+                  name="SourceCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="30">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[ComponentWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services component wrapper
+*  This module defines the base class for your component
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+
+public class UserComponent: ScriptComponent
+{
+    public Connections Connections;
+    public Variables Variables;
+    public UserComponent()
+    {
+        Connections = new Connections(this);
+        Variables = new Variables(this);
+    }
+
+    public override void ProcessInput(int InputID, string InputName, PipelineBuffer Buffer, OutputNameMap OutputMap)
+    {
+
+        if (InputName.Equals(@"Input 0", StringComparison.Ordinal))
+        {
+            Input0_ProcessInput(new Input0Buffer(Buffer, GetColumnIndexes(InputID), OutputMap));
+        }
+
+    }
+
+    public virtual void Input0_ProcessInput(Input0Buffer Buffer)
+    {
+        while (Buffer.NextRow())
+        {
+            Input0_ProcessInputRow(Buffer);
+        }
+    }
+
+    public virtual void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+    }
+
+}
+
+public class Connections
+{
+    ScriptComponent ParentComponent;
+
+    public Connections(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+}
+
+public class Variables
+{
+    ScriptComponent ParentComponent;
+
+    public Variables(ScriptComponent Component)
+    {
+        ParentComponent = Component;
+    }
+
+    public String connstring
+    {
+        get
+        {
+            return (String)(ParentComponent.ReadOnlyVariables["connstring"].GetValueWithContext(ScriptComponent.EvaluatorContext));
+        }
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.resx]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+</root>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[main.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[#region Help:  Introduction to the Script Component
+/* The Script Component allows you to perform virtually any operation that can be accomplished in
+ * a .Net application within the context of an Integration Services data flow.
+ *
+ * Expand the other regions which have "Help" prefixes for examples of specific ways to use
+ * Integration Services features within this script component. */
+#endregion
+
+#region Namespaces
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+using Microsoft.SqlServer.Dts.Runtime.Wrapper;
+using System;
+using System.Data;
+using System.Data.SqlClient;
+using System.Threading.Tasks;
+#endregion
+
+/// <summary>
+/// This is the class to which to add your code.  Do not change the name, attributes, or parent
+/// of this class.
+/// </summary>
+[Microsoft.SqlServer.Dts.Pipeline.SSISScriptComponentEntryPointAttribute]
+public class ScriptMain : UserComponent
+{
+    #region Help:  Using Integration Services variables and parameters
+    /* To use a variable in this script, first ensure that the variable has been added to
+     * either the list contained in the ReadOnlyVariables property or the list contained in
+     * the ReadWriteVariables property of this script component, according to whether or not your
+     * code needs to write into the variable.  To do so, save this script, close this instance of
+     * Visual Studio, and update the ReadOnlyVariables and ReadWriteVariables properties in the
+     * Script Transformation Editor window.
+     * To use a parameter in this script, follow the same steps. Parameters are always read-only.
+     *
+     * Example of reading from a variable or parameter:
+     *  DateTime startTime = Variables.MyStartTime;
+     *
+     * Example of writing to a variable:
+     *  Variables.myStringVariable = "new value";
+     */
+    #endregion
+
+    #region Help:  Using Integration Services Connnection Managers
+    /* Some types of connection managers can be used in this script component.  See the help topic
+     * "Working with Connection Managers Programatically" for details.
+     *
+     * To use a connection manager in this script, first ensure that the connection manager has
+     * been added to either the list of connection managers on the Connection Managers page of the
+     * script component editor.  To add the connection manager, save this script, close this instance of
+     * Visual Studio, and add the Connection Manager to the list.
+     *
+     * If the component needs to hold a connection open while processing rows, override the
+     * AcquireConnections and ReleaseConnections methods.
+     * 
+     * Example of using an ADO.Net connection manager to acquire a SqlConnection:
+     *  object rawConnection = Connections.SalesDB.AcquireConnection(transaction);
+     *  SqlConnection salesDBConn = (SqlConnection)rawConnection;
+     *
+     * Example of using a File connection manager to acquire a file path:
+     *  object rawConnection = Connections.Prices_zip.AcquireConnection(transaction);
+     *  string filePath = (string)rawConnection;
+     *
+     * Example of releasing a connection manager:
+     *  Connections.SalesDB.ReleaseConnection(rawConnection);
+     */
+    #endregion
+
+    #region Help:  Firing Integration Services Events
+    /* This script component can fire events.
+     *
+     * Example of firing an error event:
+     *  ComponentMetaData.FireError(10, "Process Values", "Bad value", "", 0, out cancel);
+     *
+     * Example of firing an information event:
+     *  ComponentMetaData.FireInformation(10, "Process Values", "Processing has started", "", 0, fireAgain);
+     *
+     * Example of firing a warning event:
+     *  ComponentMetaData.FireWarning(10, "Process Values", "No rows were received", "", 0);
+     */
+    #endregion
+
+    /// <summary>
+    /// This method is called once, before rows begin to be processed in the data flow.
+    ///
+    /// You can remove this method if you don't need to do anything here.
+    /// </summary>
+    public override void PreExecute()
+    {
+        base.PreExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    /// <summary>
+    /// This method is called after all the rows have passed through this component.
+    ///
+    /// You can delete this method if you don't need to do anything here.
+    /// </summary>
+    public override void PostExecute()
+    {
+        base.PostExecute();
+        /*
+         * Add your code here
+         */
+    }
+
+    /// <summary>
+    /// This method is called once for every row that passes through the component from Input0.
+    ///
+    /// Example of reading a value from a column in the the row:
+    ///  string zipCode = Row.ZipCode
+    ///
+    /// Example of writing a value to a column in the row:
+    ///  Row.ZipCode = zipCode
+    /// </summary>
+    /// <param name="Row">The row that is currently passing through the component</param>
+    public override void Input0_ProcessInputRow(Input0Buffer Row)
+    {
+        loadproducto(Row.idproducto, Row.NombreP, Row.categoria, Row.NombreSup, Row.cantidadporunidad, Row.precio,
+            Row.stock, Row.unidadOrden, Row.level, Row.descuento).GetAwaiter();
+    }
+
+    public async Task loadproducto(int idproducto, string nombrep, string categoria, string nombresup, string cantidadporunidad,
+        int precio, int stock, int unidadorden, int level, int descuento)
+    {
+        try
+        {
+            using (SqlConnection connection = new SqlConnection(this.Variables.connstring))
+            {
+                using (SqlCommand cmd = new SqlCommand("insertar_producto", connection))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+
+                    cmd.Parameters.AddWithValue("@idproducto",idproducto);
+                    cmd.Parameters.AddWithValue("@NombreP",nombrep);
+                    cmd.Parameters.AddWithValue("@categoria",categoria);
+                    cmd.Parameters.AddWithValue("@NombreSup",nombresup);
+                    cmd.Parameters.AddWithValue("@candidadporunidad",cantidadporunidad);
+                    cmd.Parameters.AddWithValue("@precio",precio);
+                    cmd.Parameters.AddWithValue("@stock",stock);
+                    cmd.Parameters.AddWithValue("@unidadOrden",unidadorden);
+                    cmd.Parameters.AddWithValue("@level",level);
+                    cmd.Parameters.AddWithValue("@descuento",descuento);
+
+                    await connection.OpenAsync();
+                    await cmd.ExecuteNonQueryAsync();
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error al cargadar los empleados: {ex.Message}");
+
+        }
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[BufferWrapper.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[/* THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT!
+*  Microsoft SQL Server Integration Services buffer wrappers
+*  This module defines classes for accessing data flow buffers
+*  THIS IS AUTO-GENERATED CODE THAT WILL BE OVERWRITTEN! DO NOT EDIT! */
+
+
+
+using System;
+using System.Data;
+using Microsoft.SqlServer.Dts.Pipeline;
+using Microsoft.SqlServer.Dts.Pipeline.Wrapper;
+
+public class Input0Buffer: ScriptBuffer
+
+{
+    public Input0Buffer(PipelineBuffer Buffer, int[] BufferColumnIndexes, OutputNameMap OutputMap)
+        : base(Buffer, BufferColumnIndexes, OutputMap)
+    {
+    }
+
+    public Int32 idproducto
+    {
+        get
+        {
+            return Buffer.GetInt32(BufferColumnIndexes[0]);
+        }
+    }
+    public bool idproducto_IsNull
+    {
+        get
+        {
+            return IsNull(0);
+        }
+    }
+
+    public String NombreP
+    {
+        get
+        {
+            return Buffer.GetString(BufferColumnIndexes[1]);
+        }
+    }
+    public bool NombreP_IsNull
+    {
+        get
+        {
+            return IsNull(1);
+        }
+    }
+
+    public String categoria
+    {
+        get
+        {
+            return Buffer.GetString(BufferColumnIndexes[2]);
+        }
+    }
+    public bool categoria_IsNull
+    {
+        get
+        {
+            return IsNull(2);
+        }
+    }
+
+    public String NombreSup
+    {
+        get
+        {
+            return Buffer.GetString(BufferColumnIndexes[3]);
+        }
+    }
+    public bool NombreSup_IsNull
+    {
+        get
+        {
+            return IsNull(3);
+        }
+    }
+
+    public String cantidadporunidad
+    {
+        get
+        {
+            return Buffer.GetString(BufferColumnIndexes[4]);
+        }
+    }
+    public bool cantidadporunidad_IsNull
+    {
+        get
+        {
+            return IsNull(4);
+        }
+    }
+
+    public Int32 precio
+    {
+        get
+        {
+            return Buffer.GetInt32(BufferColumnIndexes[5]);
+        }
+    }
+    public bool precio_IsNull
+    {
+        get
+        {
+            return IsNull(5);
+        }
+    }
+
+    public Int32 stock
+    {
+        get
+        {
+            return Buffer.GetInt32(BufferColumnIndexes[6]);
+        }
+    }
+    public bool stock_IsNull
+    {
+        get
+        {
+            return IsNull(6);
+        }
+    }
+
+    public Int32 unidadOrden
+    {
+        get
+        {
+            return Buffer.GetInt32(BufferColumnIndexes[7]);
+        }
+    }
+    public bool unidadOrden_IsNull
+    {
+        get
+        {
+            return IsNull(7);
+        }
+    }
+
+    public Int32 level
+    {
+        get
+        {
+            return Buffer.GetInt32(BufferColumnIndexes[8]);
+        }
+    }
+    public bool level_IsNull
+    {
+        get
+        {
+            return IsNull(8);
+        }
+    }
+
+    public Int32 descuento
+    {
+        get
+        {
+            return Buffer.GetInt32(BufferColumnIndexes[9]);
+        }
+    }
+    public bool descuento_IsNull
+    {
+        get
+        {
+            return IsNull(9);
+        }
+    }
+
+    new public bool NextRow()
+    {
+        return base.NextRow();
+    }
+
+    new public bool EndOfRowset()
+    {
+        return base.EndOfRowset();
+    }
+
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_d27a52c228f94ee0a5c3e91c68b3a6fb.csproj]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <ProjectTypeGuids>{30D016F9-3734-4E33-A861-5E7D899E18F3};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{70D9087F-C373-4ADE-AC80-9F63BC31305F}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>SC_d27a52c228f94ee0a5c3e91c68b3a6fb</RootNamespace>
+    <AssemblyName>SC_d27a52c228f94ee0a5c3e91c68b3a6fb</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>true</ResolveAssemblyReferenceIgnoreTargetFrameworkAttributeVersionMismatch>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>.\bin\Debug\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>false</DebugSymbols>
+    <Optimize>true</Optimize>
+    <OutputPath>.\bin\Release\</OutputPath>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.SqlServer.TxScript, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSRuntimeWrap, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.DTSPipelineWrap, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Reference Include="Microsoft.SqlServer.PipelineHost, Version=16.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" />
+    <Compile Include="main.cs" />
+    <Compile Include="BufferWrapper.cs" />
+    <Compile Include="ComponentWrapper.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <!-- Include the build rules for a C# project.-->
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- This section defines VSTA properties that describe the host-changable project properties. -->
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{30D016F9-3734-4E33-A861-5E7D899E18F3}">
+        <ProjectProperties HostName="VSTAHostName" HostPackage="{B3A685AA-7EAF-4BC6-9940-57959FA5AC07}" ApplicationType="usd" Language="cs" TemplatesPath="" />
+        <Host Name="ScriptComponent" IconIndex="0" />
+        <ProjectClient>
+          <HostIdentifier>SSIS_SC160</HostIdentifier>
+        </ProjectClient>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties.Settings.get_Default():SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties.Sett" +
+    "ings")]
+
+namespace SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties {
+    
+    
+    internal sealed partial class Settings : global::System.Configuration.ApplicationSettingsBase {
+        
+        [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
+        private static Settings defaultInstance = new Settings();
+        
+        public static Settings Default {
+            get {
+                return defaultInstance;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Project]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF16LE]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version="1.0" encoding="UTF-16" standalone="yes"?>
+<c:Project xmlns:c="http://schemas.microsoft.com/codeprojectml/2010/08/main" xmlns:msb="http://schemas.microsoft.com/developer/msbuild/2003" runtimeVersion="3.0" schemaVersion="1.0">
+  <msb:PropertyGroup>
+    <msb:Language>msBuild</msb:Language>
+    <msb:CodeName>SC_d27a52c228f94ee0a5c3e91c68b3a6fb</msb:CodeName>
+    <msb:DisplayName>SC_d27a52c228f94ee0a5c3e91c68b3a6fb</msb:DisplayName>
+    <msb:ProjectId>{FC5574FF-E23D-4992-8F18-E37EF3FA038B}</msb:ProjectId>
+  </msb:PropertyGroup>
+  <msb:ItemGroup>
+    <msb:Project Include="SC_d27a52c228f94ee0a5c3e91c68b3a6fb.csproj" />
+    <msb:File Include="Properties\Settings.settings" />
+    <msb:File Include="Properties\AssemblyInfo.cs" />
+    <msb:File Include="Properties\Resources.resx" />
+    <msb:File Include="Properties\Resources.Designer.cs" />
+    <msb:File Include="main.cs" />
+    <msb:File Include="BufferWrapper.cs" />
+    <msb:File Include="Properties\Settings.Designer.cs" />
+    <msb:File Include="ComponentWrapper.cs" />
+  </msb:ItemGroup>
+</c:Project>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\AssemblyInfo.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[using System.Reflection;
+using System.Runtime.CompilerServices;
+
+//
+// General Information about an assembly is controlled through the following 
+// set of attributes. Change these attribute values to modify the information
+// associated with an assembly.
+//
+[assembly: AssemblyTitle("SC_d27a52c228f94ee0a5c3e91c68b3a6fb")]
+[assembly: AssemblyDescription("")]
+[assembly: AssemblyConfiguration("")]
+[assembly: AssemblyCompany("")]
+[assembly: AssemblyProduct("SC_d27a52c228f94ee0a5c3e91c68b3a6fb")]
+[assembly: AssemblyCopyright("Copyright @  2025")]
+[assembly: AssemblyTrademark("")]
+[assembly: AssemblyCulture("")]
+//
+// Version information for an assembly consists of the following four values:
+//
+//      Major Version
+//      Minor Version 
+//      Build Number
+//      Revision
+//
+// You can specify all the values or you can default the Revision and Build Numbers 
+// by using the '*' as shown below:
+
+[assembly: AssemblyVersion("1.0.0.0")]
+]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Settings.settings]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[<?xml version='1.0' encoding='iso-8859-1'?>
+<SettingsFile xmlns="uri:settings" CurrentProfile="(Default)">
+  <Profiles>
+    <Profile Name="(Default)" />
+  </Profiles>
+  <Settings />
+</SettingsFile>]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[Properties\Resources.Designer.cs]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[UTF8]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[//------------------------------------------------------------------------------
+// <auto-generated>
+//     This code was generated by a tool.
+//
+//     Changes to this file may cause incorrect behavior and will be lost if
+//     the code is regenerated.
+// </auto-generated>
+//------------------------------------------------------------------------------
+
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties.Resources.get_ResourceManager():System.Resources.Resou" +
+    "rceManager")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties.Resources.get_Culture():System.Globalization.CultureIn" +
+    "fo")]
+[assembly: global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode", Scope="member", Target="SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties.Resources.set_Culture(System.Globalization.CultureInfo" +
+    "):Void")]
+
+namespace SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties {
+    
+    
+    /// <summary>
+    ///   A strongly-typed resource class, for looking up localized strings, etc.
+    /// </summary>
+    // This class was auto-generated by the StronglyTypedResourceBuilder
+    // class via a tool like ResGen or Visual Studio.
+    // To add or remove a member, edit your .ResX file then rerun ResGen
+    // with the /str option, or rebuild your VS project.
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+    internal class Resources {
+        
+        private static global::System.Resources.ResourceManager resourceMan;
+        
+        private static global::System.Globalization.CultureInfo resourceCulture;
+        
+        [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
+        internal Resources() {
+        }
+        
+        /// <summary>
+        ///   Returns the cached ResourceManager instance used by this class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Resources.ResourceManager ResourceManager {
+            get {
+                if ((resourceMan == null)) {
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("SC_d27a52c228f94ee0a5c3e91c68b3a6fb.Properties.Resources", typeof(Resources).Assembly);
+                    resourceMan = temp;
+                }
+                return resourceMan;
+            }
+        }
+        
+        /// <summary>
+        ///   Overrides the current thread's CurrentUICulture property for all
+        ///   resource lookups using this strongly typed resource class.
+        /// </summary>
+        [global::System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        internal static global::System.Globalization.CultureInfo Culture {
+            get {
+                return resourceCulture;
+            }
+            set {
+                resourceCulture = value;
+            }
+        }
+    }
+}
+]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Stores the binary representation of the component"
+                  isArray="true"
+                  name="BinaryCode"
+                  state="cdata">
+                  <arrayElements
+                    arrayElementCount="2">
+                    <arrayElement
+                      dataType="System.String"><![CDATA[SC_d27a52c228f94ee0a5c3e91c68b3a6fb.dll]]></arrayElement>
+                    <arrayElement
+                      dataType="System.String"><![CDATA[TVqQAAMAAAAEAAAA//8AALgAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAgAAAAA4fug4AtAnNIbgBTM0hVGhpcyBwcm9ncmFtIGNhbm5vdCBiZSBydW4gaW4gRE9TIG1v
+ZGUuDQ0KJAAAAAAAAABQRQAATAEDADRHgWgAAAAAAAAAAOAAIiALATAAACIAAAAIAAAAAAAAvkEA
+AAAgAAAAYAAAAAAAEAAgAAAAAgAABAAAAAAAAAAGAAAAAAAAAACgAAAAAgAAAAAAAAMAYIUAABAA
+ABAAAAAAEAAAEAAAAAAAABAAAAAAAAAAAAAAAGxBAABPAAAAAGAAAEgEAAAAAAAAAAAAAAAAAAAA
+AAAAAIAAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAIAAACAAAAAAAAAAAAAAACCAAAEgAAAAAAAAAAAAAAC50ZXh0AAAAxCEAAAAgAAAAIgAAAAIA
+AAAAAAAAAAAAAAAAACAAAGAucnNyYwAAAEgEAAAAYAAAAAYAAAAkAAAAAAAAAAAAAAAAAABAAABA
+LnJlbG9jAAAMAAAAAIAAAAACAAAAKgAAAAAAAAAAAAAAAAAAQAAAQgAAAAAAAAAAAAAAAAAAAACg
+QQAAAAAAAEgAAAACAAUACCcAAKwZAAABAAAAAAAAALRAAAC4AAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4CKBQAAAoqHgIoFQAACioTMAsASQAAAAAAAAACA28HAAAG
+A28JAAAGA28LAAAGA28NAAAGA28PAAAGA28RAAAGA28TAAAGA28VAAAGA28XAAAGA28ZAAAGKAQA
+AAZvFgAACiYqAAAAEzACAI4AAAABAAAREgAoFwAACn0JAAAEEgACfQoAAAQSAAN9CwAABBIABH0M
+AAAEEgAFfQ0AAAQSAA4EfQ4AAAQSAA4FfQ8AAAQSAA4GfRAAAAQSAA4HfREAAAQSAA4IfRIAAAQS
+AA4JfRMAAAQSAA4KfRQAAAQSABV9CAAABBIAfAkAAAQSACgBAAArEgB8CQAABCgZAAAKKh4CKB0A
+AAYqKgIDBAUoGgAACipSAnsbAAAKAnscAAAKFpRvHQAACioiAhYoHgAACipSAnsbAAAKAnscAAAK
+F5RvHwAACioiAhcoHgAACipSAnsbAAAKAnscAAAKGJRvHwAACioiAhgoHgAACipSAnsbAAAKAnsc
+AAAKGZRvHwAACioiAhkoHgAACipSAnsbAAAKAnscAAAKGpRvHwAACioiAhooHgAACipSAnsbAAAK
+AnscAAAKG5RvHQAACioiAhsoHgAACipSAnsbAAAKAnscAAAKHJRvHQAACioiAhwoHgAACipSAnsb
+AAAKAnscAAAKHZRvHQAACioiAh0oHgAACipSAnsbAAAKAnscAAAKHpRvHQAACioiAh4oHgAACipW
+AnsbAAAKAnscAAAKHwmUbx0AAAoqJgIfCSgeAAAKKh4CKCAAAAoqHgIoIQAACip+AigiAAAKAgJz
+IQAABn0BAAAEAgJzIgAABn0CAAAEKpIEcgEAAHAabyMAAAosFQIFAgMoJAAACg4EcwYAAAZvHwAA
+BipKKwcCA28gAAAGA28bAAAGLfEqBio6AiglAAAKAgN9AwAABCo6AiglAAAKAgN9BAAABCqWAnsE
+AAAEbyYAAApyEQAAcG8nAAAKKCgAAApvKQAACnQmAAABKh4CKCUAAAoqrn4FAAAELR5yJwAAcNAH
+AAACKCoAAApvKwAACnMsAAAKgAUAAAR+BQAABCoafgYAAAQqHgKABgAABCoafgcAAAQqHgIoLQAA
+CioucykAAAaABwAABCoAGzADAOYCAAACAAARAnsIAAAECgJ7CgAABAsGFyYmAAYXNhYCB3sCAAAE
+byMAAAZzLgAACn0VAAAEAAYXNhYCcpkAAHACexUAAARzLwAACn0WAAAEAAY5hgEAAAYXO98BAAAC
+exYAAAQabzAAAAoCexYAAARvMQAACnK9AABwAnsLAAAEjDEAAAFvMgAACiYCexYAAARvMQAACnLV
+AABwAnsMAAAEbzIAAAomAnsWAAAEbzEAAApy5wAAcAJ7DQAABG8yAAAKJgJ7FgAABG8xAAAKcv0A
+AHACew4AAARvMgAACiYCexYAAARvMQAACnITAQBwAnsPAAAEbzIAAAomAnsWAAAEbzEAAApyOQEA
+cAJ7EAAABIwxAAABbzIAAAomAnsWAAAEbzEAAApySQEAcAJ7EQAABIwxAAABbzIAAAomAnsWAAAE
+bzEAAApyVwEAcAJ7EgAABIwxAAABbzIAAAomAnsWAAAEbzEAAApycQEAcAJ7EwAABIwxAAABbzIA
+AAomAnsWAAAEbzEAAApyfwEAcAJ7FAAABIwxAAABbzIAAAomAnsVAAAEbzMAAApvFgAACgwSAig0
+AAAKLT8CFiUKfQgAAAQCCH0XAAAEAnwJAAAEEgICKAIAACvdEAEAAAJ7FwAABAwCfBcAAAT+FRQA
+AAECFSUKfQgAAAQSAig2AAAKAnsWAAAEbzcAAApvOAAACg0SAyg5AAAKLT8CFyUKfQgAAAQCCX0Y
+AAAEAnwJAAAEEgMCKAMAACvdsAAAAAJ7GAAABA0CfBgAAAT+FQIAABsCFSUKfQgAAAQSAyg6AAAK
+Jt4YBhYvEwJ7FgAABCwLAnsWAAAEbzsAAArcAhR9FgAABN4YBhYvEwJ7FQAABCwLAnsVAAAEbzsA
+AArcAhR9FQAABN4aEwRylQEAcBEEbzwAAAooPQAACig+AAAK3gDeGRMFAh/+fQgAAAQCfAkAAAQR
+BSg/AAAK3hMCH/59CAAABAJ8CQAABChAAAAKKgAAQWQAAAIAAABJAAAAEgIAAFsCAAAYAAAAAAAA
+AAIAAAAuAAAATgIAAHwCAAAYAAAAAAAAAAAAAAATAAAAigIAAJ0CAAAaAAAAFgAAAQAAAAAOAAAA
+qwIAALkCAAAZAAAAFgAAATYCfAkAAAQDKEEAAAoqAABCU0pCAQABAAAAAAAMAAAAdjQuMC4zMDMx
+OQAAAAAFAGwAAACwCQAAI34AABwKAADYCgAAI1N0cmluZ3MAAAAA9BQAANwBAAAjVVMA0BYAABAA
+AAAjR1VJRAAAAOAWAADMAgAAI0Jsb2IAAAAAAAAAAgAAAVcXogsJCwAAAPoBMwAWAAABAAAANgAA
+AAkAAAAYAAAALAAAABgAAAABAAAAQQAAABMAAAACAAAABAAAABgAAAAZAAAAAgAAAAIAAAABAAAA
+BgAAAAEAAAABAAAAAwAAAAAADAUBAAAAAAAGAMoDTwgGAF4ETwgGAOMCPAgPAMMIAAAGABADcQYG
+AK0DcQYGAI4DcQYGAEUEcQYGAOoDcQYGAAMEcQYGAEIDcQYGAF0DpgQKAB4EAQIGADcCDQYGACcD
+TwgGAOcETwkGAKsCTwgGADICDQYGANEBTwgGABgITwgGAEgATwgGALgGDQYGAIIHTwgOAKcGwgkO
+AF4BwgkGAHYDPAgKAMIHAQISALMHAQIKACcHAQIKAPYJAQIGAI8JDQYGAMYCPAgGANMHbwgGAOYG
+XAYWAIsC7AQWAPcC7AQWAGQCRwYGAMMEDQYGANUGDQYaABEA4wcaAAEA4wd7AHsKAAAaACIA4wcG
+AJEBDQYGAM4KcQYOAFQBwgYOACYCvwAOAIMGwgkGAFkADQYOAAsIwgkOAJoGwgYGAEEATwkGAIUB
+DQYGALUBDQYAAAAAlAAAAAAAAQABAAEAEAA8BgAAEAABAAEAAQAQAKYHAABtAAEABgABABAA2AkA
+AHkAAQAdAAEAEABtCQAAfQADACEAAQAQAA0JAAB9AAQAIgAAABAAdgjSCH0ABQAkAAABEAA8CdII
+lQAHACgAAwEQAIEAAABJAAgAKwAGAG0JQAEGAA0JRAEBAOYJSAEBAOYJSAERABQGTAERAFQCUQER
+AGkBVgEGAKACWgEGAJkHXQEGAEUJYQEGAA4HWgEGAGIHZQEGALUAZQEGAHgHZQEGABsBZQEGAPYG
+WgEGAN0EWgEGADAGWgEGAAYFWgEGAB0HWgEBAF8AaAEBAHcAbAEBADoAcAEBAHAAdAFQIAAAAADG
+AHwEBgABAFggAAAAAMYAhwQGAAEAYCAAAAAAxgCrCnsBAQC4IAAAAACGAP0GgQECAFIhAAAAAIYY
+LwgGAAwAWiEAAAAAhhgvCEkADABlIQAAAACGCAoHkAEPAHohAAAAAIYIxAVqAA8AgyEAAAAAhgil
+ABkBDwCYIQAAAACGCDQFagAPAKEhAAAAAIYIsQAZAQ8AtiEAAAAAhghHBWoADwC/IQAAAACGCGoH
+GQEPANQhAAAAAIYI7wVqAA8A3SEAAAAAhggXARkBDwDyIQAAAACGCFwFagAPAPshAAAAAIYI8gaQ
+AQ8AECIAAAAAhgiyBWoADwAZIgAAAACGCNkEkAEPAC4iAAAAAIYIeQVqAA8ANyIAAAAAhgggBpAB
+DwBMIgAAAACGCJsFagAPAFUiAAAAAIYIAgWQAQ8AaiIAAAAAhgiKBWoADwBzIgAAAACGCBkHkAEP
+AIkiAAAAAIYI2gVqAA8AkyIAAAAAhgDCCmoADwCbIgAAAACGAJYJagAPAKMiAAAAAIYYLwgGAA8A
+wyIAAAAAxgBRCpQBDwDoIgAAAADGAUoKewETAPsiAAAAAMYBqwp7ARQA/SIAAAAAhhgvCJ4BFQAM
+IwAAAACGGC8IngEWABsjAAAAAIYIygQZARcAQSMAAAAAgxgvCAYAFwBJIwAAAACTCM8HpAEXAHUj
+AAAAAJMIPAKqARcAfCMAAAAAkwhIArABFwCEIwAAAACWCKIJtwEYAIsjAAAAAIYYLwgGABgAkyMA
+AAAAkRg1CLwBGACgIwAAAADhAV4KBgAYAPgmAAAAAOEB5AEbABgAAAABAMYKAAABAA4HAAACAGIH
+AAADALUAAAAEAHgHAAAFABsBAAAGAPYGAAAHAN0EAAAIADAGAAAJAAYFAAAKAB0HAAABAMgHAAAC
+ABcJAAADADUHAAABAJ0AAAACAL0BAAADAMgHAAAEADUHAAABAMgHAAABAMYKAAABAPwJAAABAPwJ
+AAABAKAEAAABAPQBCQBNAAkALwgBABEALwgGABkALwgKACkALwgQADEALwgQADkALwgQAEEALwgQ
+AEkALwgQAFEALwgQAFkALwgQAGEALwgQAGkALwgGAHkALwgVAIkALwgGAJkAXgoGAJkA5AEbANEA
+LwgGAAEBLwgGACEBLwghAPEAfAQGAPEAhwQGAIEAJAgoALkAhAIyALkAIwo3ALkA4wREANkALwhJ
+ANkAyAdTANkAFwlXAOEAVgBbANkA/QVgAOEAwARlANkAwgpqANkAlglqAPEALwgGADEBZgluAPEA
+Kwl2APkALwgGAPEAAQl8AEEBBAaCAPEAlgqJAEkBZwqPAHEAowGWAHEAygqeAAkBLwikACkBLwgG
+AMEALwgQAMkALwi9AHEBIgLEAMkAeQnLAIEBkwTRAJkB+ABEAKEARAFqALkALQHZAKEArgkGAHEB
+AgHrAAwAJAj7ABQARAFqABQArgkUAakBfAIGALEAeQEZATEBiAkdAbEBxwEjAbkAtQYoAbkAuAkG
+ALkA5AEbAC4ACwDdAS4AEwDmAS4AGwAFAi4AIwAOAi4AKwA3Ai4AMwA3Ai4AOwA3Ai4AQwAOAi4A
+SwA9Ai4AUwA3Ai4AWwBUAkMAYwDFAoAAawCiAuEAcwDFAuMAkwDFAiMBcwDFAskCmwAFAukCmwAF
+AoAFiwDFAi0ArAADAAEABgAVAAcAFgAIABgAAAAOB8ABAADIBcQBAACpAMgBAAA4BcQBAAC1AMgB
+AABLBcQBAABuB8gBAADzBcQBAAAbAcgBAABgBcQBAAD2BsABAAC2BcQBAADdBMABAAB9BcQBAAAk
+BsABAACfBcQBAAAGBcABAACOBcQBAAAdB8ABAADeBcQBAADOBMgBAADTB8wBAABcAtIBAACmCdgB
+AgAHAAMAAgAIAAUAAgAJAAcAAgAKAAkAAgALAAsAAgAMAA0AAgANAA8AAgAOABEAAgAPABMAAgAQ
+ABUAAgARABcAAgASABkAAgATABsAAgAUAB0AAgAVAB8AAgAWACEAAgAXACMAAgAYACUAAgAZACcA
+AgAaACkAAgAjACsAAgAlAC0AAgAmAC8AAQAnAC8AAgAoADEACQBWAB8ACQBYACEA9AAEAQSAAAAB
+AAAAAAAAAAAAAAAAAMsAAAAEAAAAAAAAAAAAAAAuAe8AAAAAABAAAAAAAAAAAAAAADcBBgoAAAAA
+BAAAAAAAAAAAAAAALgG/AAAAAAAQAAAAAAAAAAAAAAA3ASkKAAAAAAQAAAAAAAAAAAAAAC4BDQYA
+AAAAEAAAAAAAAAAAAAAANwE/BwAAAAAAAAAAAQAAAIAIAAAJAAIAMQA/AGsA5ABrAAoBAAAAAABJ
+RFRTVmFyaWFibGUxMDAASURUU1ZhcmlhYmxlczEwMABJRFRTRXZhbHVhdG9yQ29udGV4dDEwMAA8
+PnVfXzEAVGFza2AxAFRhc2tBd2FpdGVyYDEAR2V0SW50MzIAPGNvbm5lY3Rpb24+NV9fMgA8PnVf
+XzIAPGNtZD41X18zADxsb2FkcHJvZHVjdG8+ZF9fMwA8TW9kdWxlPgBJbnB1dElEAGdldF9Ob21i
+cmVQAGdldF9jYXRlZ29yaWEAU3lzdGVtLkRhdGEAU0NfZDI3YTUyYzIyOGY5NGVlMGE1YzNlOTFj
+NjhiM2E2ZmIAbXNjb3JsaWIAT3BlbkFzeW5jAEV4ZWN1dGVOb25RdWVyeUFzeW5jAGdldF9jYW50
+aWRhZHBvcnVuaWRhZABBd2FpdFVuc2FmZU9uQ29tcGxldGVkAGdldF9Jc0NvbXBsZXRlZABEYkNv
+bW1hbmQAU3FsQ29tbWFuZABkZWZhdWx0SW5zdGFuY2UAZ2V0X01lc3NhZ2UASURpc3Bvc2FibGUA
+UnVudGltZVR5cGVIYW5kbGUAR2V0VHlwZUZyb21IYW5kbGUAQ29uc29sZQBJbnB1dE5hbWUAV3Jp
+dGVMaW5lAElBc3luY1N0YXRlTWFjaGluZQBTZXRTdGF0ZU1hY2hpbmUAc3RhdGVNYWNoaW5lAE1p
+Y3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlBpcGVsaW5lAHNldF9Db21tYW5kVHlwZQBWYWx1ZVR5cGUA
+Z2V0X0N1bHR1cmUAc2V0X0N1bHR1cmUAcmVzb3VyY2VDdWx0dXJlAEFwcGxpY2F0aW9uU2V0dGlu
+Z3NCYXNlAERpc3Bvc2UAQ3JlYXRlAEVkaXRvckJyb3dzYWJsZVN0YXRlADw+MV9fc3RhdGUAQ29t
+cGlsZXJHZW5lcmF0ZWRBdHRyaWJ1dGUARGVidWdnZXJOb25Vc2VyQ29kZUF0dHJpYnV0ZQBEZWJ1
+Z2dhYmxlQXR0cmlidXRlAEVkaXRvckJyb3dzYWJsZUF0dHJpYnV0ZQBBc3NlbWJseVRpdGxlQXR0
+cmlidXRlAEFzeW5jU3RhdGVNYWNoaW5lQXR0cmlidXRlAEFzc2VtYmx5VHJhZGVtYXJrQXR0cmli
+dXRlAFRhcmdldEZyYW1ld29ya0F0dHJpYnV0ZQBEZWJ1Z2dlckhpZGRlbkF0dHJpYnV0ZQBBc3Nl
+bWJseUNvbmZpZ3VyYXRpb25BdHRyaWJ1dGUAQXNzZW1ibHlEZXNjcmlwdGlvbkF0dHJpYnV0ZQBD
+b21waWxhdGlvblJlbGF4YXRpb25zQXR0cmlidXRlAEFzc2VtYmx5UHJvZHVjdEF0dHJpYnV0ZQBB
+c3NlbWJseUNvcHlyaWdodEF0dHJpYnV0ZQBTU0lTU2NyaXB0Q29tcG9uZW50RW50cnlQb2ludEF0
+dHJpYnV0ZQBBc3NlbWJseUNvbXBhbnlBdHRyaWJ1dGUAUnVudGltZUNvbXBhdGliaWxpdHlBdHRy
+aWJ1dGUAUHJlRXhlY3V0ZQBQb3N0RXhlY3V0ZQBBZGRXaXRoVmFsdWUAdmFsdWUAU3lzdGVtLlJ1
+bnRpbWUuVmVyc2lvbmluZwBHZXRTdHJpbmcAZ2V0X2Nvbm5zdHJpbmcAZ2V0X3N0b2NrAGdldF9U
+YXNrAFN5c3RlbS5Db21wb25lbnRNb2RlbABnZXRfbGV2ZWwAU0NfZDI3YTUyYzIyOGY5NGVlMGE1
+YzNlOTFjNjhiM2E2ZmIuZGxsAGdldF9Ob21icmVQX0lzTnVsbABnZXRfY2F0ZWdvcmlhX0lzTnVs
+bABnZXRfY2FudGlkYWRwb3J1bmlkYWRfSXNOdWxsAGdldF9zdG9ja19Jc051bGwAZ2V0X2xldmVs
+X0lzTnVsbABnZXRfdW5pZGFkT3JkZW5fSXNOdWxsAGdldF9wcmVjaW9fSXNOdWxsAGdldF9pZHBy
+b2R1Y3RvX0lzTnVsbABnZXRfZGVzY3VlbnRvX0lzTnVsbABnZXRfTm9tYnJlU3VwX0lzTnVsbABn
+ZXRfSXRlbQBTeXN0ZW0AcmVzb3VyY2VNYW4AZ2V0X3VuaWRhZE9yZGVuAHVuaWRhZG9yZGVuAFNj
+cmlwdE1haW4AU3lzdGVtLkNvbmZpZ3VyYXRpb24AU3lzdGVtLkdsb2JhbGl6YXRpb24AU3lzdGVt
+LlJlZmxlY3Rpb24AU3FsUGFyYW1ldGVyQ29sbGVjdGlvbgBEYkNvbm5lY3Rpb24AU3FsQ29ubmVj
+dGlvbgBTZXRFeGNlcHRpb24AU3lzdGVtLkRhdGEuQ29tbW9uAFN0cmluZ0NvbXBhcmlzb24AQ3Vs
+dHVyZUluZm8AZ2V0X3ByZWNpbwBsb2FkcHJvZHVjdG8AZ2V0X2lkcHJvZHVjdG8AZ2V0X2Rlc2N1
+ZW50bwBPdXRwdXROYW1lTWFwAE91dHB1dE1hcABNaWNyb3NvZnQuU3FsU2VydmVyLkRUU1J1bnRp
+bWVXcmFwAG5vbWJyZXAAZ2V0X05vbWJyZVN1cABub21icmVzdXAAQXN5bmNUYXNrTWV0aG9kQnVp
+bGRlcgA8PnRfX2J1aWxkZXIASW5wdXQwQnVmZmVyAFBpcGVsaW5lQnVmZmVyAFNjcmlwdEJ1ZmZl
+cgBnZXRfUmVzb3VyY2VNYW5hZ2VyAE1pY3Jvc29mdC5TcWxTZXJ2ZXIuRHRzLlJ1bnRpbWUuV3Jh
+cHBlcgBTcWxQYXJhbWV0ZXIAVGFza0F3YWl0ZXIAR2V0QXdhaXRlcgAuY3RvcgAuY2N0b3IAU3lz
+dGVtLkRpYWdub3N0aWNzAFN5c3RlbS5SdW50aW1lLkNvbXBpbGVyU2VydmljZXMAU3lzdGVtLlJl
+c291cmNlcwBTQ19kMjdhNTJjMjI4Zjk0ZWUwYTVjM2U5MWM2OGIzYTZmYi5Qcm9wZXJ0aWVzLlJl
+c291cmNlcy5yZXNvdXJjZXMARGVidWdnaW5nTW9kZXMAU0NfZDI3YTUyYzIyOGY5NGVlMGE1YzNl
+OTFjNjhiM2E2ZmIuUHJvcGVydGllcwBnZXRfUmVhZE9ubHlWYXJpYWJsZXMAQnVmZmVyQ29sdW1u
+SW5kZXhlcwBHZXRDb2x1bW5JbmRleGVzAFNldHRpbmdzADw+NF9fdGhpcwBTeXN0ZW0uVGhyZWFk
+aW5nLlRhc2tzAEVxdWFscwBDb25uZWN0aW9ucwBnZXRfUGFyYW1ldGVycwBDb25jYXQAT2JqZWN0
+AEVuZE9mUm93c2V0AGdldF9EZWZhdWx0AEdldFJlc3VsdABTZXRSZXN1bHQAU3lzdGVtLkRhdGEu
+U3FsQ2xpZW50AFVzZXJDb21wb25lbnQAUGFyZW50Q29tcG9uZW50AFNjcmlwdENvbXBvbmVudABN
+aWNyb3NvZnQuU3FsU2VydmVyLlR4U2NyaXB0AFN0YXJ0AE1pY3Jvc29mdC5TcWxTZXJ2ZXIuUGlw
+ZWxpbmVIb3N0AElucHV0MF9Qcm9jZXNzSW5wdXQATW92ZU5leHQAR2V0VmFsdWVXaXRoQ29udGV4
+dABTY3JpcHRDb21wb25lbnRFdmFsQ29udGV4dABnZXRfRXZhbHVhdG9yQ29udGV4dABJbnB1dDBf
+UHJvY2Vzc0lucHV0Um93AE5leHRSb3cAZ2V0X0Fzc2VtYmx5AAAAD0kAbgBwAHUAdAAgADAAABVj
+AG8AbgBuAHMAdAByAGkAbgBnAABxUwBDAF8AZAAyADcAYQA1ADIAYwAyADIAOABmADkANABlAGUA
+MABhADUAYwAzAGUAOQAxAGMANgA4AGIAMwBhADYAZgBiAC4AUAByAG8AcABlAHIAdABpAGUAcwAu
+AFIAZQBzAG8AdQByAGMAZQBzAAAjaQBuAHMAZQByAHQAYQByAF8AcAByAG8AZAB1AGMAdABvAAAX
+QABpAGQAcAByAG8AZAB1AGMAdABvAAARQABOAG8AbQBiAHIAZQBQAAAVQABjAGEAdABlAGcAbwBy
+AGkAYQAAFUAATgBvAG0AYgByAGUAUwB1AHAAACVAAGMAYQBuAGQAaQBkAGEAZABwAG8AcgB1AG4A
+aQBkAGEAZAAAD0AAcAByAGUAYwBpAG8AAA1AAHMAdABvAGMAawAAGUAAdQBuAGkAZABhAGQATwBy
+AGQAZQBuAAANQABsAGUAdgBlAGwAABVAAGQAZQBzAGMAdQBlAG4AdABvAABDRQByAHIAbwByACAA
+YQBsACAAYwBhAHIAZwBhAGQAYQByACAAbABvAHMAIABlAG0AcABsAGUAYQBkAG8AcwA6ACAAAAAA
+AFMA/W9MNmdAmYhmR2jZ2w0ABCABAQgDIAABBSABARERBCABAQ4FIAEBEjkFIAEBEk0GIAEBEYCN
+BCAAEVEEBwERJAQAABFdBzABAQEQHgAECgERJAQgABJBCSADARJxHQgSdQMGEnEDBh0IBCABCAgE
+IAECCAQgAQ4IAyAAAgcgAgIOEYCdBSABHQgIBSAAEoChBiABEoClHAUAABKAqQYgARwSgK0HAAES
+ORGAsQUgABKAtQcgAgEOEoC1EAcGCBIIEVEVEVUBCBJZElkGIAIBDhJhBiABARGAvQUgABKAwQcg
+AhKAyQ4cCjACAgEQHgAQHgEGCgIRUREkCCAAFRKA0QEIBhUSgNEBCAggABURVQETAAUVEVUBCAkK
+AhURVQEIESQEIAATAAMgAA4FAAIODg4EAAEBDgUgAQESWQi3elxWGTTgiQiJhF3NgIDMkQMGEhQD
+BhIYAwYSeQQGEoCFBAYSgIkDBhIgAgYIAwYRXQMGEggCBg4DBhJhAwYSZQMGEVEGBhURVQEIBSAB
+ARIMDiAKEkEIDg4ODggICAgIAyAACAkgBAEIDhJxEnUFIAEBEnkFAAASgIUFAAASgIkGAAEBEoCJ
+BAAAEiADAAABAygACAMoAAIDKAAOBQgAEoCFBQgAEoCJBAgAEiAIAQAIAAAAAAAeAQABAFQCFldy
+YXBOb25FeGNlcHRpb25UaHJvd3MBCAEAAgAAAAAAKAEAI1NDX2QyN2E1MmMyMjhmOTRlZTBhNWMz
+ZTkxYzY4YjNhNmZiAAAFAQAAAAAWAQARQ29weXJpZ2h0IEAgIDIwMjUAAE0BABwuTkVURnJhbWV3
+b3JrLFZlcnNpb249djQuNy4yAQBUDhRGcmFtZXdvcmtEaXNwbGF5TmFtZRQuTkVUIEZyYW1ld29y
+ayA0LjcuMiIBAB1TY3JpcHRNYWluKzxsb2FkcHJvZHVjdG8+ZF9fMwAABAEAAAAAALQAAADOyu++
+AQAAAJEAAABsU3lzdGVtLlJlc291cmNlcy5SZXNvdXJjZVJlYWRlciwgbXNjb3JsaWIsIFZlcnNp
+b249NC4wLjAuMCwgQ3VsdHVyZT1uZXV0cmFsLCBQdWJsaWNLZXlUb2tlbj1iNzdhNWM1NjE5MzRl
+MDg5I1N5c3RlbS5SZXNvdXJjZXMuUnVudGltZVJlc291cmNlU2V0AgAAAAAAAAAAAAAAUEFEUEFE
+ULQAAACUQQAAAAAAAAAAAACuQQAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAoEEAAAAAAAAAAAAA
+AABfQ29yRGxsTWFpbgBtc2NvcmVlLmRsbAAAAAAA/yUAIAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABABAA
+AAAYAACAAAAAAAAAAAAAAAAAAAABAAEAAAAwAACAAAAAAAAAAAAAAAAAAAABAAAAAABIAAAAWGAA
+AOwDAAAAAAAAAAAAAOwDNAAAAFYAUwBfAFYARQBSAFMASQBPAE4AXwBJAE4ARgBPAAAAAAC9BO/+
+AAABAAAAAQAAAAAAAAABAAAAAAA/AAAAAAAAAAQAAAACAAAAAAAAAAAAAAAAAAAARAAAAAEAVgBh
+AHIARgBpAGwAZQBJAG4AZgBvAAAAAAAkAAQAAABUAHIAYQBuAHMAbABhAHQAaQBvAG4AAAAAAAAA
+sARMAwAAAQBTAHQAcgBpAG4AZwBGAGkAbABlAEkAbgBmAG8AAAAoAwAAAQAwADAAMAAwADAANABi
+ADAAAAAaAAEAAQBDAG8AbQBtAGUAbgB0AHMAAAAAAAAAIgABAAEAQwBvAG0AcABhAG4AeQBOAGEA
+bQBlAAAAAAAAAAAAcAAkAAEARgBpAGwAZQBEAGUAcwBjAHIAaQBwAHQAaQBvAG4AAAAAAFMAQwBf
+AGQAMgA3AGEANQAyAGMAMgAyADgAZgA5ADQAZQBlADAAYQA1AGMAMwBlADkAMQBjADYAOABiADMA
+YQA2AGYAYgAAADAACAABAEYAaQBsAGUAVgBlAHIAcwBpAG8AbgAAAAAAMQAuADAALgAwAC4AMAAA
+AHAAKAABAEkAbgB0AGUAcgBuAGEAbABOAGEAbQBlAAAAUwBDAF8AZAAyADcAYQA1ADIAYwAyADIA
+OABmADkANABlAGUAMABhADUAYwAzAGUAOQAxAGMANgA4AGIAMwBhADYAZgBiAC4AZABsAGwAAABI
+ABIAAQBMAGUAZwBhAGwAQwBvAHAAeQByAGkAZwBoAHQAAABDAG8AcAB5AHIAaQBnAGgAdAAgAEAA
+IAAgADIAMAAyADUAAAAqAAEAAQBMAGUAZwBhAGwAVAByAGEAZABlAG0AYQByAGsAcwAAAAAAAAAA
+AHgAKAABAE8AcgBpAGcAaQBuAGEAbABGAGkAbABlAG4AYQBtAGUAAABTAEMAXwBkADIANwBhADUA
+MgBjADIAMgA4AGYAOQA0AGUAZQAwAGEANQBjADMAZQA5ADEAYwA2ADgAYgAzAGEANgBmAGIALgBk
+AGwAbAAAAGgAJAABAFAAcgBvAGQAdQBjAHQATgBhAG0AZQAAAAAAUwBDAF8AZAAyADcAYQA1ADIA
+YwAyADIAOABmADkANABlAGUAMABhADUAYwAzAGUAOQAxAGMANgA4AGIAMwBhADYAZgBiAAAANAAI
+AAEAUAByAG8AZAB1AGMAdABWAGUAcgBzAGkAbwBuAAAAMQAuADAALgAwAC4AMAAAADgACAABAEEA
+cwBzAGUAbQBiAGwAeQAgAFYAZQByAHMAaQBvAG4AAAAxAC4AMAAuADAALgAwAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAwAAADAMQAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=]]></arrayElement>
+                  </arrayElements>
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the Microsoft Visual Studio Tools for Applications project. Project names must be unique within a package."
+                  name="VSTAProjectName"
+                  typeConverter="NOTBROWSABLE">SC_d27a52c228f94ee0a5c3e91c68b3a6fb</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the programming language used by the script."
+                  name="ScriptLanguage"
+                  typeConverter="Microsoft.SqlServer.VSTAHosting.ScriptingLanguages">CSharp</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read-only variables."
+                  name="ReadOnlyVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIVariablePickerDlg">User::connstring</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a comma-separated list of read/write variables."
+                  name="ReadWriteVariables"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ScriptUIWriteableVariablePickerDlg"></property>
+                <property
+                  dataType="System.String"
+                  description="List of breakpoints present on the script."
+                  isArray="true"
+                  name="BreakpointCollection"
+                  typeConverter="NOTBROWSABLE">
+                  <arrayElements
+                    arrayElementCount="0" />
+                </property>
+                <property
+                  dataType="System.String"
+                  description="Checksum to match component metedata against compiled codes."
+                  name="MetadataChecksum140"
+                  typeConverter="NOTBROWSABLE">50</property>
+                <property
+                  dataType="System.String"
+                  name="UserComponentTypeName">Microsoft.ScriptComponentHost</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\load producto\load producto.Inputs[Input 0]"
+                  hasSideEffects="true"
+                  name="Input 0">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[idproducto]"
+                      cachedDataType="i4"
+                      cachedName="idproducto"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[idproducto]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[NombreP]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="NombreP"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[NombreP]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[categoria]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="categoria"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[categoria]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[NombreSup]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="NombreSup"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[NombreSup]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[cantidadporunidad]"
+                      cachedDataType="wstr"
+                      cachedLength="30"
+                      cachedName="cantidadporunidad"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[cantidadporunidad]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[precio]"
+                      cachedDataType="i4"
+                      cachedName="precio"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[precio]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[stock]"
+                      cachedDataType="i4"
+                      cachedName="stock"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[stock]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[unidadOrden]"
+                      cachedDataType="i4"
+                      cachedName="unidadOrden"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[unidadOrden]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[level]"
+                      cachedDataType="i4"
+                      cachedName="level"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[level]" />
+                    <inputColumn
+                      refId="Package\load producto\load producto.Inputs[Input 0].Columns[descuento]"
+                      cachedDataType="i4"
+                      cachedName="descuento"
+                      lineageId="Package\load producto\get producto.Outputs[ADO NET Source Output].Columns[descuento]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\load producto\load producto.Outputs[Output 0]"
+                  name="Output 0"
+                  synchronousInputId="Package\load producto\load producto.Inputs[Input 0]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\load producto.Paths[ADO NET Source Output]"
+              endId="Package\load producto\load producto.Inputs[Input 0]"
+              name="ADO NET Source Output"
+              startId="Package\load producto\get producto.Outputs[ADO NET Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{7845BA45-4102-4FE3-924C-B86E126E441A}"
+      DTS:From="Package\clean producto"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\load producto" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="146.4,41.6"
+          Id="Package\clean producto"
+          TopLeft="398.333311569361,64.9999995479981" />
+        <NodeLayout
+          Size="141.6,41.6"
+          Id="Package\load producto"
+          TopLeft="403.333311296173,165.533332182235" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="472.833311432767,106.599999547998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,58.9333326342371"
+              Start="0,0"
+              End="0,51.4333326342371">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,51.4333326342371" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\load producto">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="136,41.6"
+          Id="Package\load producto\get producto"
+          TopLeft="487.499973364176,125.666665792796" />
+        <NodeLayout
+          Size="141.6,41.6"
+          Id="Package\load producto\load producto"
+          TopLeft="406.666644447381,266.066664816472" />
+        <EdgeLayout
+          Id="Package\load producto.Paths[ADO NET Source Output]"
+          TopLeft="555.499973364176,167.266665792796">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-78.0333289167949,98.7999990236759"
+              Start="0,0"
+              End="-78.0333289167949,91.2999990236759">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,45.399999511838" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,45.399999511838"
+                    Point2="0,49.399999511838"
+                    Point3="-4,49.399999511838" />
+                  <mssgle:LineSegment
+                    End="-74.0333289167949,49.399999511838" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-74.0333289167949,49.399999511838"
+                    Point2="-78.0333289167949,49.399999511838"
+                    Point3="-78.0333289167949,53.399999511838" />
+                  <mssgle:LineSegment
+                    End="-78.0333289167949,91.2999990236759" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\load producto\get producto">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
